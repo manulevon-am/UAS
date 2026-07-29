@@ -16,18 +16,20 @@ import {
   formatNewsDate,
   getCover,
   getOgImage,
+  getPostLocales,
   getPostSlugParams,
   getSourceHost,
   getSourceUrl,
   getSummary,
   hasLocale,
   isVideoOnly,
+  languageAlternates,
   pick,
 } from "@/data/news";
 import { routeMeta } from "@/data/site-content";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { imageDimensions, imageUrl } from "@/lib/sanity";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return await getPostSlugParams();
@@ -49,6 +51,9 @@ function absoluteUrl(path: string): string {
   return `${SITE_URL}${path}`;
 }
 
+const postUrl = (locale: Locale, slug: string) =>
+  `${SITE_URL}/${locale}/news/${slug}`;
+
 export async function generateMetadata({
   params,
 }: {
@@ -67,12 +72,20 @@ export async function generateMetadata({
   const description =
     getSummary(post, locale) || routeMeta[locale].news.description;
   const image = absoluteUrl(getOgImage(post));
-  const canonical = `${SITE_URL}/${locale}/news/${post.slug}`;
+  const canonical = postUrl(locale, post.slug);
 
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      // Spelling out `canonical` alone would replace the languages inherited
+      // from the root layout rather than add to them, leaving the three
+      // translations of one article looking unrelated to search engines.
+      languages: languageAlternates(getPostLocales(post), (other) =>
+        postUrl(other, post.slug),
+      ),
+    },
     openGraph: {
       type: "article",
       title,
@@ -81,7 +94,16 @@ export async function generateMetadata({
       siteName: "United Armenian Senate",
       locale: OG_LOCALE[locale],
       publishedTime: post.publishedAt,
-      images: [{ url: image, alt: title }],
+      authors: post.author ? [post.author] : undefined,
+      section: pick(post.categoryTitle, locale) || undefined,
+      // Stated so a crawler can lay out the preview before it has fetched the
+      // file; several of them drop the image rather than wait. Sanity covers
+      // are cropped to exactly 1200x630, the local fallback is its own size.
+      images: [
+        post.cover?.asset
+          ? { url: image, width: 1200, height: 630, alt: title }
+          : { url: image, width: 1150, height: 561, alt: title },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -407,8 +429,42 @@ export default async function NewsPostPage({
     author: locale === "ru" ? "Автор" : locale === "en" ? "Author" : "Հեղինակ",
   };
 
+  // Structured data. The meta tags above describe the page; this describes the
+  // article as a thing — what search engines and aggregators read to treat it
+  // as news rather than as an ordinary page. `headline` is capped at 110
+  // characters because Google ignores the markup outright past that.
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: title.slice(0, 110),
+    description: getSummary(post, locale) || undefined,
+    image: [absoluteUrl(getOgImage(post))],
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    inLanguage: locale,
+    articleSection: categoryLabel || undefined,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": postUrl(locale, post.slug),
+    },
+    author: post.author
+      ? { "@type": "Person", name: post.author }
+      : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        // The value is built here from typed fields, never from anything a
+        // reader supplies, and JSON.stringify escapes the rest.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[linear-gradient(180deg,#ffffff_0%,#f8fafb_100%)]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(183,138,55,0.12),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(25,135,84,0.08),transparent_34%)]" />
         <div className="relative mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">

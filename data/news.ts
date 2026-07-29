@@ -367,3 +367,33 @@ export async function getCategorySlugParams(): Promise<
     return [...slugs].map((slug) => ({ locale, slug }));
   });
 }
+
+// ——— hreflang ———
+
+// Which locales a page actually exists in. hreflang must never point at an
+// address that was never generated: a link to a 404 is a worse signal than no
+// link at all. Both helpers repeat the rule their generateStaticParams uses.
+
+export function getPostLocales(post: NewsPost): Locale[] {
+  return locales.filter((locale) => hasLocale(post, locale));
+}
+
+export async function getCategoryLocales(slug: string): Promise<Locale[]> {
+  const posts = await getAllPosts();
+  return locales.filter((locale) =>
+    posts.some(
+      (post) => post.categorySlug === slug && hasLocale(post, locale),
+    ),
+  );
+}
+
+// Absolute urls of every language version of one page, keyed by locale — the
+// shape Next's `alternates.languages` expects.
+export function languageAlternates(
+  localesIn: Locale[],
+  path: (locale: Locale) => string,
+): Record<string, string> {
+  return Object.fromEntries(
+    localesIn.map((locale) => [locale, path(locale)]),
+  );
+}
