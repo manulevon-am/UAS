@@ -5,14 +5,21 @@ on:
     branches:
       - main
   # Fired by a Sanity webhook whenever a post is published or edited, so the
-  # site rebuilds without anyone touching the repo.
+  # site rebuilds without anyone touching the repo. The webhook itself is not
+  # connected yet — it needs a GitHub token held by the repository owner.
   repository_dispatch:
     types: [sanity-publish]
-  # Posts with a future publishedAt only appear once the site is rebuilt after
-  # that date — this hourly run is what makes scheduled publishing work.
-  schedule:
-    - cron: "0 * * * *"
+  # The Run workflow button. With no schedule below, this is what carries a
+  # newly published article to the site: nothing rebuilds on its own.
   workflow_dispatch:
+
+# There is deliberately no `schedule:` here. An hourly rebuild used to exist so
+# that publishing in the Studio reached the site by itself, and so that
+# future-dated posts appeared once their date passed. While the site lives at
+# the temporary github.io address nobody publishes to it, so that run only
+# filled the history with identical builds. Restore it — or connect the webhook
+# above — before the real domain goes live, or published articles will sit in
+# Sanity with no way to reach the site.
 
 permissions:
   contents: read
