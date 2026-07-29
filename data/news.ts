@@ -368,6 +368,33 @@ export async function getCategorySlugParams(): Promise<
   });
 }
 
+// ——— Topics ———
+
+// The categories worth offering as a filter in one locale: those that have at
+// least one post visible there. Same rule getCategorySlugParams uses, so the
+// row can never link to a page that was never generated — an empty category
+// like "Политика" simply does not appear until it has its first post.
+export async function getVisibleCategories(
+  locale: Locale,
+): Promise<{ slug: string; title: string }[]> {
+  const posts = await getAllPosts();
+  const withPosts = new Set(
+    posts
+      .filter((post) => hasLocale(post, locale))
+      .map((post) => post.categorySlug),
+  );
+  const categories = await getAllCategories();
+  return categories
+    .filter((category) => withPosts.has(category.slug))
+    .map((category) => ({
+      slug: category.slug,
+      title: pick(category.title, locale),
+    }))
+    // Alphabetical in the reader's own language. Ordering by post count would
+    // reshuffle the row every time something is published.
+    .sort((a, b) => a.title.localeCompare(b.title, locale));
+}
+
 // ——— hreflang ———
 
 // Which locales a page actually exists in. hreflang must never point at an

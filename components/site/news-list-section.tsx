@@ -1,6 +1,7 @@
 import { AnimatedSection } from "@/components/site/animated-section";
 import { NewsCard } from "@/components/site/news-card";
 import { NewsPager } from "@/components/site/news-pager";
+import { NewsTopics } from "@/components/site/news-topics";
 import { PageHero } from "@/components/site/page-hero";
 import { Card } from "@/components/ui/card";
 import { getNewsPage } from "@/data/news";
@@ -56,7 +57,9 @@ export async function NewsListSection({
           </AnimatedSection>
         ) : (
           <AnimatedSection>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <NewsTopics locale={locale} />
+
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <NewsCard key={post.slug} post={post} locale={locale} />
               ))}

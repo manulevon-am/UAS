@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { AnimatedSection } from "@/components/site/animated-section";
 import { NewsCard } from "@/components/site/news-card";
 import { NewsPager } from "@/components/site/news-pager";
+import { NewsTopics } from "@/components/site/news-topics";
 import { PageHero } from "@/components/site/page-hero";
 import { Card } from "@/components/ui/card";
 import { findCategoryBySlug, getCategoryPage, pick } from "@/data/news";
@@ -36,12 +35,6 @@ export async function NewsCategorySection({
   const t = {
     eyebrow:
       locale === "ru" ? "Категория" : locale === "en" ? "Category" : "Կատեգորիա",
-    back:
-      locale === "ru"
-        ? "Все новости"
-        : locale === "en"
-          ? "All news"
-          : "Բոլոր նորությունները",
     empty:
       locale === "ru"
         ? "В этой категории пока нет публикаций."
@@ -61,13 +54,10 @@ export async function NewsCategorySection({
       <PageHero eyebrow={t.eyebrow} title={label} description={t.description} />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <AnimatedSection>
-          <Link
-            href={`/${locale}/news`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-graphite-soft)] transition hover:text-[var(--color-graphite)]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t.back}
-          </Link>
+          {/* The topic row replaces the old "back to all news" link: its first
+              chip goes to the same place, and it also lets the reader move
+              straight to another topic instead of going back first. */}
+          <NewsTopics locale={locale} active={categorySlug} />
 
           {posts.length === 0 ? (
             <Card className="mt-8 text-sm leading-7 text-[var(--color-graphite-soft)]">
