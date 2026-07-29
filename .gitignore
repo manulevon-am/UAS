@@ -2,6 +2,11 @@
 
 # dependencies
 /node_modules
+/studio/node_modules
+
+# sanity studio build artifacts
+/studio/dist
+/studio/.sanity
 /.pnp
 .pnp.*
 .yarn/*
@@ -19,6 +24,9 @@
 
 # production
 /build
+
+# local tooling (dev-server launch config, per-machine)
+/.claude
 
 # misc
 .DS_Store

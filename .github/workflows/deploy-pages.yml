@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - main
+  # Fired by a Sanity webhook whenever a post is published or edited, so the
+  # site rebuilds without anyone touching the repo.
+  repository_dispatch:
+    types: [sanity-publish]
+  # Posts with a future publishedAt only appear once the site is rebuilt after
+  # that date — this hourly run is what makes scheduled publishing work.
+  schedule:
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "static.wixstatic.com",
       },
+      {
+        // News covers and inline photos served from the Sanity asset CDN.
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+      },
     ],
   },
   basePath,
