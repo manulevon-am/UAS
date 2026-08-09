@@ -28,7 +28,13 @@ export async function generateMetadata({
   }
 
   const category = await findCategoryBySlug(slug);
-  const label = category ? pick(category.title, locale) : "Категория";
+  const label = category
+    ? pick(category.title, locale)
+    : locale === "ru"
+      ? "Категория"
+      : locale === "en"
+        ? "Category"
+        : "Կատեգորիա";
   const base = `${SITE_URL}/${locale}/news/category/${slug}`;
 
   if (page === 1) {

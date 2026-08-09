@@ -28,11 +28,16 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; id: string }>;
 }) {
-  const { id } = await params;
+  const { locale, id } = await params;
   const region = findRegionById(id);
+  if (!isLocale(locale)) {
+    return {};
+  }
 
   return {
-    title: region?.title.ru ?? "Регион",
+    title:
+      region?.title[locale] ??
+      (locale === "ru" ? "Регион" : locale === "en" ? "Region" : "Տարածաշրջան"),
   };
 }
 

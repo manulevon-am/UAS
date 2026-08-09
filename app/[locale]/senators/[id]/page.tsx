@@ -16,6 +16,8 @@ import {
   allPeople,
   findPersonById,
   findRegionById,
+  getPersonLocation,
+  localizePersonText,
 } from "@/data/site-content";
 import { isLocale } from "@/lib/i18n";
 
@@ -32,9 +34,11 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; id: string }>;
 }) {
-  const { id } = await params;
+  const { locale, id } = await params;
   const person = findPersonById(id);
-  return { title: person?.name ?? "Сенатор" };
+  const fallbackTitle =
+    locale === "en" ? "Senator" : locale === "hy" ? "Սենատոր" : "Сенатор";
+  return { title: person?.name ?? fallbackTitle };
 }
 
 export default async function SenatorPage({
@@ -58,15 +62,10 @@ export default async function SenatorPage({
     .map((part) => part[0])
     .join("")
     .slice(0, 2);
-  const location = person.city
-    ? `${person.country}, ${person.city}`
-    : person.country;
+  const location = getPersonLocation(person, locale);
 
   const phone = person.phone ?? "+374 00 000 000";
   const email = person.email ?? "info@uas.am";
-
-  const biographyPlaceholder =
-    "Здесь будет краткая биография сенатора: несколько предложений о профессиональном пути, общественной деятельности и роли в Сенате. Текст появится после заполнения анкеты.";
 
   const socials = [
     { label: "LinkedIn", href: person.socialUrl ?? "#", Icon: LinkedInIcon },
@@ -96,6 +95,12 @@ export default async function SenatorPage({
           : "Կենսագրություն",
     contacts:
       locale === "ru" ? "Контакты" : locale === "en" ? "Contacts" : "Կոնտակտներ",
+    placeholder:
+      locale === "ru"
+        ? "Здесь будет краткая биография сенатора: несколько предложений о профессиональном пути, общественной деятельности и роли в Сенате. Текст появится после заполнения анкеты."
+        : locale === "en"
+          ? "A short senator biography will appear here: several sentences about professional background, public activity, and the role in the Senate. The text will appear after the profile form is completed."
+          : "Այստեղ կհայտնվի սենատորի կարճ կենսագրությունը՝ մի քանի նախադասություն մասնագիտական ուղու, հասարակական գործունեության և Սենատում ունեցած դերի մասին։ Տեքստը կհայտնվի հարցաթերթիկը լրացնելուց հետո։",
   };
 
   return (
@@ -132,13 +137,13 @@ export default async function SenatorPage({
             </div>
 
             <div>
-              <Badge>{person.role}</Badge>
+              <Badge>{localizePersonText(person.role, locale)}</Badge>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--color-graphite)] sm:text-4xl">
                 {person.name}
               </h1>
               {person.bio ? (
                 <p className="mt-3 text-base font-medium text-[var(--color-graphite)]">
-                  {person.bio}
+                  {localizePersonText(person.bio, locale)}
                 </p>
               ) : null}
               <p className="mt-2 flex items-center gap-1.5 text-sm text-[var(--color-graphite-soft)]">
@@ -160,7 +165,9 @@ export default async function SenatorPage({
               person.biography ? "" : " italic"
             }`}
           >
-            {person.biography ?? biographyPlaceholder}
+            {person.biography
+              ? localizePersonText(person.biography, locale)
+              : t.placeholder}
           </p>
         </AnimatedSection>
 

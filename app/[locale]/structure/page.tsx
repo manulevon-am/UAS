@@ -7,7 +7,11 @@ import { MandateMap } from "@/components/site/mandate-map";
 import { MandateDistributionAccordion } from "@/components/site/mandate-distribution-accordion";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
-import { structurePageContent, homePageContent } from "@/data/site-content";
+import {
+  homePageContent,
+  localizePersonText,
+  structurePageContent,
+} from "@/data/site-content";
 import { isLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
 import { withBasePath } from "@/lib/site";
@@ -85,7 +89,7 @@ export default async function StructurePage({
                       height={14}
                       className="h-3 w-[18px] rounded-[2px] object-cover ring-1 ring-black/5"
                     />
-                    {senator.country}
+                    {localizePersonText(senator.country, locale)}
                   </div>
                 </div>
               );

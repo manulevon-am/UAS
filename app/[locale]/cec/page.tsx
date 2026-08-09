@@ -133,7 +133,9 @@ export default async function CecPage({
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="text-3xl font-bold leading-tight text-[var(--color-gold)]">
-                      {fact.value}
+                      {typeof fact.value === "string"
+                        ? fact.value
+                        : fact.value[locale]}
                     </div>
                   </div>
                   <div>

@@ -61,11 +61,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await findPostBySlug(slug);
+  const fallbackTitle =
+    isLocale(locale) && locale === "en"
+      ? "News"
+      : isLocale(locale) && locale === "hy"
+        ? "Նորություն"
+        : "Новость";
   if (!post || !isLocale(locale) || !hasLocale(post, locale)) {
-    return { title: "Новость" };
+    return { title: fallbackTitle };
   }
 
-  const title = post.title[locale] ?? "Новость";
+  const title = post.title[locale] ?? fallbackTitle;
   // A video-only post has no paragraph to summarise and no summary filled in.
   // Rather than ship a link with no description at all, fall back to the site's
   // own news-section blurb, which is already translated into all three locales.

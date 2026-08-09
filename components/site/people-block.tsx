@@ -4,7 +4,11 @@ import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import type { PersonCard } from "@/data/site-content";
+import {
+  getPersonLocation,
+  localizePersonText,
+  type PersonCard,
+} from "@/data/site-content";
 import type { Locale } from "@/lib/i18n";
 
 function PersonCardView({
@@ -42,19 +46,27 @@ function PersonCardView({
         <h3 className="text-lg font-semibold text-[var(--color-graphite)]">
           {person.name}
         </h3>
-        <div className="mt-2 text-sm font-medium text-[var(--color-gold)]">{person.role}</div>
+        <div className="mt-2 text-sm font-medium text-[var(--color-gold)]">
+          {localizePersonText(person.role, locale)}
+        </div>
         <div className="mt-3 text-sm leading-6 text-[var(--color-graphite-soft)]">
-          {person.city ? `${person.country}, ${person.city}` : person.country}
+          {getPersonLocation(person, locale)}
         </div>
         {person.bio ? (
           <p className="mt-4 text-sm leading-6 text-[var(--color-graphite-soft)]">
-            {person.bio}
+            {localizePersonText(person.bio, locale)}
           </p>
         ) : null}
         {person.status === "candidate" ? (
           <div className="mt-4 flex gap-4 text-sm text-[var(--color-graphite-soft)]">
-            <span>За: {person.votesFor ?? 0}</span>
-            <span>Против: {person.votesAgainst ?? 0}</span>
+            <span>
+              {locale === "ru" ? "За" : locale === "en" ? "For" : "Կողմ"}:{" "}
+              {person.votesFor ?? 0}
+            </span>
+            <span>
+              {locale === "ru" ? "Против" : locale === "en" ? "Against" : "Դեմ"}
+              : {person.votesAgainst ?? 0}
+            </span>
           </div>
         ) : null}
         <Link

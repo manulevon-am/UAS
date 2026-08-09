@@ -70,7 +70,710 @@ export type DocumentCard = {
   sourceUrl?: string;
 };
 
-const loc = (ru: string, en = ru, hy = ru): LocalizedText => ({ ru, en, hy });
+const locTranslations: Record<string, Partial<Pick<LocalizedText, "en" | "hy">>> = {
+  "Международная институциональная платформа": {
+    en: "International institutional platform",
+    hy: "Միջազգային ինստիտուցիոնալ հարթակ",
+  },
+  "Всеармянский сенат (UAS) — это международная общественно-политическая организация, созданная на выборной основе. Она объединяет представителей армянской диаспоры (Спюрка) и самой Армении.": {
+    en: "The United Armenian Senate (UAS) is an international public and political organization formed on an elected basis. It brings together representatives of the Armenian diaspora (Spyurk) and Armenia itself.",
+    hy: "Համահայկական Սենատը (UAS) ընտրական հիմքով ձևավորված միջազգային հասարակական-քաղաքական կազմակերպություն է։ Այն միավորում է հայկական սփյուռքի (Սփյուռք) և Հայաստանի ներկայացուցիչներին։",
+  },
+  "Будучи экспертно-аналитической и координационной платформой, Сенат не занимается законотворчеством в классическом понимании, а фокусируется на решении специфических стратегических задач.": {
+    en: "As an expert, analytical, and coordination platform, the Senate does not engage in lawmaking in the classical sense; it focuses on specific strategic tasks.",
+    hy: "Որպես փորձագիտական, վերլուծական և համակարգող հարթակ՝ Սենատը դասական իմաստով օրենսդրությամբ չի զբաղվում, այլ կենտրոնանում է հատուկ ռազմավարական խնդիրների լուծման վրա։",
+  },
+  "ЦИК": {
+    en: "CEC",
+    hy: "ԿԸՀ",
+  },
+  "Центральная координация процедур, отбора и внутренней организации.": {
+    en: "Central coordination of procedures, selection, and internal organization.",
+    hy: "Ընթացակարգերի, ընտրության և ներքին կազմակերպման կենտրոնական համակարգում։",
+  },
+  "501 сенатский мандат": {
+    en: "501 Senate mandates",
+    hy: "501 սենատական մանդատ",
+  },
+  "Представительная база UAS, распределённая по международным блокам. В их число входят 12 пожизненных сенаторов.": {
+    en: "The representative base of UAS, distributed across international blocks. It includes 12 lifetime senators.",
+    hy: "UAS-ի ներկայացուցչական հիմքը՝ բաշխված միջազգային բլոկների միջև։ Դրա կազմում են նաև 12 ցմահ սենատորներ։",
+  },
+  "Совет старейшин": {
+    en: "Council of Elders",
+    hy: "Ավագների խորհուրդ",
+  },
+  "Консультативное и стратегическое звено институциональной преемственности.": {
+    en: "An advisory and strategic link of institutional continuity.",
+    hy: "Ինստիտուցիոնալ շարունակականության խորհրդատվական և ռազմավարական օղակ։",
+  },
+  "Структурные органы": {
+    en: "Structural bodies",
+    hy: "Կառուցվածքային մարմիններ",
+  },
+  "Комиссии, аналитические центры и рабочие направления Сената.": {
+    en: "Commissions, analytical centers, and working areas of the Senate.",
+    hy: "Սենատի հանձնաժողովներ, վերլուծական կենտրոններ և աշխատանքային ուղղություններ։",
+  },
+  "Миссия и функции": {
+    en: "Mission and functions",
+    hy: "Առաքելություն և գործառույթներ",
+  },
+  "Консолидация потенциала диаспоры и Армении": {
+    en: "Consolidating the potential of the diaspora and Armenia",
+    hy: "Սփյուռքի և Հայաստանի ներուժի համախմբում",
+  },
+  "Сенаторы координируют взаимодействие между крупными предпринимателями, учеными и общественными деятелями, проживающими за рубежом, а также выстраивают диалог с государственными институтами стран их проживания.": {
+    en: "Senators coordinate cooperation among major entrepreneurs, scientists, and public figures living abroad, and build dialogue with state institutions in their countries of residence.",
+    hy: "Սենատորները համակարգում են արտերկրում բնակվող խոշոր գործարարների, գիտնականների և հասարակական գործիչների համագործակցությունը, ինչպես նաև երկխոսություն են կառուցում իրենց բնակության երկրների պետական կառույցների հետ։",
+  },
+  "Защита национальных и геополитических интересов": {
+    en: "Protecting national and geopolitical interests",
+    hy: "Ազգային և աշխարհաքաղաքական շահերի պաշտպանություն",
+  },
+  "Организация регулярно выступает с заявлениями и продвигает интересы армянства на международной арене. Это включает в себя отстаивание прав армянского народа на основе Севрского мирного договора, вопросы репараций, защиты суверенитета, безопасности границ и сохранения национальной идентичности.": {
+    en: "The organization regularly issues statements and advances Armenian interests internationally. This includes defending the rights of the Armenian people on the basis of the Treaty of Sèvres, as well as issues of reparations, sovereignty, border security, and preservation of national identity.",
+    hy: "Կազմակերպությունը պարբերաբար հանդես է գալիս հայտարարություններով և միջազգային հարթակում առաջ է մղում հայության շահերը։ Սա ներառում է Սևրի հաշտության պայմանագրի հիման վրա հայ ժողովրդի իրավունքների պաշտպանությունը, փոխհատուցումների, ինքնիշխանության պաշտպանության, սահմանների անվտանգության և ազգային ինքնության պահպանման հարցերը։",
+  },
+  "Обеспечение экономической и энергетической безопасности": {
+    en: "Ensuring economic and energy security",
+    hy: "Տնտեսական և էներգետիկ անվտանգության ապահովում",
+  },
+  "Сенаторы осуществляют мониторинг рисков, связанных со стратегическими активами Армении (крупными инфраструктурными и энергетическими объектами), и противодействуют попыткам их внешнего или недружественного поглощения.": {
+    en: "Senators monitor risks related to Armenia's strategic assets, including major infrastructure and energy facilities, and counter attempts at external or hostile takeover.",
+    hy: "Սենատորները հետևում են Հայաստանի ռազմավարական ակտիվների՝ խոշոր ենթակառուցվածքային և էներգետիկ օբյեկտների հետ կապված ռիսկերին և հակազդում դրանց արտաքին կամ ոչ բարեկամական յուրացման փորձերին։",
+  },
+  "Взаимодействие с Правительством Западной Армении в изгнании": {
+    en: "Cooperation with the Government of Western Armenia in exile",
+    hy: "Համագործակցություն արտաքսման մեջ գտնվող Արևմտյան Հայաստանի կառավարության հետ",
+  },
+  "Всеармянский сенат тесно сотрудничает со структурами, поднимающими вопросы защиты прав армянского населения Западной Армении, международного признания Геноцида и сохранения культурно-исторического наследия.": {
+    en: "The United Armenian Senate works closely with structures that raise issues of protecting the rights of the Armenian population of Western Armenia, international recognition of the Genocide, and preservation of cultural and historical heritage.",
+    hy: "Համահայկական Սենատը սերտորեն համագործակցում է այն կառույցների հետ, որոնք բարձրացնում են Արևմտյան Հայաստանի հայ բնակչության իրավունքների պաշտպանության, Ցեղասպանության միջազգային ճանաչման և մշակութային-պատմական ժառանգության պահպանման հարցերը։",
+  },
+  "Инвестиционное кураторство и фондовая деятельность": {
+    en: "Investment stewardship and fund activity",
+    hy: "Ներդրումային համակարգում և հիմնադրամային գործունեություն",
+  },
+  "Одной из ключевых практических задач является создание специализированного фонда. Его деятельность направлена на реализацию положений Севрского мирного договора, международное признание правопреемственности Первой Республики Армения и продвижение вопроса о репарациях.": {
+    en: "One of the key practical tasks is to establish a specialized fund. Its work is aimed at implementing the provisions of the Treaty of Sèvres, securing international recognition of the succession of the First Republic of Armenia, and advancing the issue of reparations.",
+    hy: "Գործնական առանցքային խնդիրներից մեկը մասնագիտացված հիմնադրամի ստեղծումն է։ Դրա գործունեությունն ուղղված է Սևրի հաշտության պայմանագրի դրույթների իրականացմանը, Հայաստանի Առաջին Հանրապետության իրավահաջորդության միջազգային ճանաչմանը և փոխհատուցումների հարցի առաջմղմանը։",
+  },
+  "Структура мандатов Сената": {
+    en: "Senate mandate structure",
+    hy: "Սենատի մանդատների կառուցվածք",
+  },
+  "501 мандат распределяется между региональными блоками. В каждом блоке отображается общее количество мест, занятые мандаты, кандидаты и свободные места.": {
+    en: "501 mandates are distributed among regional blocks. Each block shows the total number of seats, occupied mandates, candidates, and vacant seats.",
+    hy: "501 մանդատները բաշխված են տարածաշրջանային բլոկների միջև։ Յուրաքանչյուր բլոկում ցուցադրվում են տեղերի ընդհանուր քանակը, զբաղեցված մանդատները, թեկնածուները և ազատ տեղերը։",
+  },
+  "Институциональные квоты": {
+    en: "Institutional quotas",
+    hy: "Ինստիտուցիոնալ քվոտաներ",
+  },
+  "Отдельные мандаты могут быть закреплены за церковными, общественными и союзными структурами.": {
+    en: "Separate mandates may be reserved for church, public, and allied structures.",
+    hy: "Առանձին մանդատներ կարող են ամրագրվել եկեղեցական, հասարակական և դաշնակից կառույցների համար։",
+  },
+  "Структурные органы Сената": {
+    en: "Senate structural bodies",
+    hy: "Սենատի կառուցվածքային մարմիններ",
+  },
+  "Рабочие органы Сената отвечают за ключевые направления общественной, правовой, аналитической, культурной и организационной деятельности.": {
+    en: "The Senate's working bodies are responsible for key areas of public, legal, analytical, cultural, and organizational activity.",
+    hy: "Սենատի աշխատանքային մարմինները պատասխանատու են հասարակական, իրավական, վերլուծական, մշակութային և կազմակերպական գործունեության հիմնական ուղղությունների համար։",
+  },
+  "Главные избирательные комиссии Сената": {
+    en: "Main Senate election commissions",
+    hy: "Սենատի գլխավոր ընտրական հանձնաժողովներ",
+  },
+  "Республика Армения": {
+    en: "Republic of Armenia",
+    hy: "Հայաստանի Հանրապետություն",
+  },
+  "Основная комиссия в Ереване": {
+    en: "Main commission in Yerevan",
+    hy: "Գլխավոր հանձնաժողով Երևանում",
+  },
+  "Российская Федерация": {
+    en: "Russian Federation",
+    hy: "Ռուսաստանի Դաշնություն",
+  },
+  "Территориальная комиссия в Москве": {
+    en: "Territorial commission in Moscow",
+    hy: "Տարածքային հանձնաժողով Մոսկվայում",
+  },
+  "Соединённые Штаты Америки": {
+    en: "United States of America",
+    hy: "Ամերիկայի Միացյալ Նահանգներ",
+  },
+  "Территориальная комиссия в Лос-Анджелесе": {
+    en: "Territorial commission in Los Angeles",
+    hy: "Տարածքային հանձնաժողով Լոս Անջելեսում",
+  },
+  "Европейский Союз": {
+    en: "European Union",
+    hy: "Եվրոպական միություն",
+  },
+  "Территориальная комиссия в Берлине, Германия": {
+    en: "Territorial commission in Berlin, Germany",
+    hy: "Տարածքային հանձնաժողով Բեռլինում, Գերմանիա",
+  },
+  "Как стать сенатором": {
+    en: "How to become a senator",
+    hy: "Ինչպես դառնալ սենատոր",
+  },
+  "Кандидатами могут стать армяне, достигшие 35-летнего возраста и обладающие определенным общественным авторитетом, независимо от места их жительства. Участники Шестого Всеармянского форума «Армения-Диаспора» имеют право выдвигать свои кандидатуры.": {
+    en: "Armenians who have reached the age of 35 and have a certain public standing may become candidates, regardless of where they live. Participants of the Sixth Armenia-Diaspora Pan-Armenian Forum have the right to nominate themselves.",
+    hy: "Թեկնածու կարող են դառնալ 35 տարին լրացած և որոշակի հասարակական հեղինակություն ունեցող հայերը՝ անկախ բնակության վայրից։ «Հայաստան-Սփյուռք» վեցերորդ համահայկական համաժողովի մասնակիցներն ունեն իրենց թեկնածությունն առաջադրելու իրավունք։",
+  },
+  "Самовыдвижение": {
+    en: "Self-nomination",
+    hy: "Ինքնաառաջադրում",
+  },
+  "Под гарантии трёх граждан": {
+    en: "With guarantees from three citizens",
+    hy: "Երեք քաղաքացու երաշխավորությամբ",
+  },
+  "От армянской организации": {
+    en: "From an Armenian organization",
+    hy: "Հայկական կազմակերպության կողմից",
+  },
+  "Каждый кандидат обязан самостоятельно организовать собственную избирательную кампанию и обеспечить себе на выборах не менее 501 голоса.": {
+    en: "Each candidate must independently organize their own election campaign and secure at least 501 votes in the election.",
+    hy: "Յուրաքանչյուր թեկնածու պարտավոր է ինքնուրույն կազմակերպել իր ընտրարշավը և ընտրություններում ապահովել առնվազն 501 ձայն։",
+  },
+  "12 пожизненных сенаторов": {
+    en: "12 lifetime senators",
+    hy: "12 ցմահ սենատորներ",
+  },
+  "Постоянный почётный состав Сената. Двенадцать пожизненных сенаторов входят в число 501 мандата.": {
+    en: "The permanent honorary composition of the Senate. Twelve lifetime senators are included among the 501 mandates.",
+    hy: "Սենատի մշտական պատվավոր կազմը։ Տասներկու ցմահ սենատորները ներառված են 501 մանդատների կազմում։",
+  },
+  "Международные институты и правовые стандарты": {
+    en: "International institutions and legal standards",
+    hy: "Միջազգային ինստիտուտներ և իրավական չափանիշներ",
+  },
+  "Деятельность Избирательной комиссии и процедура формирования Сената строго регламентированы международными нормами.": {
+    en: "The activity of the Election Commission and the procedure for forming the Senate are strictly regulated by international norms.",
+    hy: "Ընտրական հանձնաժողովի գործունեությունը և Սենատի ձևավորման ընթացակարգը խստորեն կարգավորվում են միջազգային նորմերով։",
+  },
+  "Совет Европы": {
+    en: "Council of Europe",
+    hy: "Եվրոպայի խորհուրդ",
+  },
+  "Методология и правила проведения голосования опираются на официальное руководство: «Применение международных избирательных стандартов. Справочник Совета Европы для организаций гражданского общества» (Council of Europe, Strasbourg, F-67075).": {
+    en: "The voting methodology and rules are based on the official guide: Applying International Electoral Standards. Council of Europe Handbook for Civil Society Organizations (Council of Europe, Strasbourg, F-67075).",
+    hy: "Քվեարկության մեթոդաբանությունն ու կանոնները հիմնված են պաշտոնական ուղեցույցի վրա՝ «Միջազգային ընտրական չափանիշների կիրառում. Եվրոպայի խորհրդի ձեռնարկ քաղաքացիական հասարակության կազմակերպությունների համար» (Council of Europe, Strasbourg, F-67075)։",
+  },
+  "Принципы гуманитарного права": {
+    en: "Principles of humanitarian law",
+    hy: "Հումանիտար իրավունքի սկզբունքներ",
+  },
+  "Комиссия обеспечивает защиту прав и равный доступ к голосованию для всех участников, независимо от внешних кризисных факторов.": {
+    en: "The Commission ensures protection of rights and equal access to voting for all participants, regardless of external crisis factors.",
+    hy: "Հանձնաժողովն ապահովում է բոլոր մասնակիցների իրավունքների պաշտպանությունն ու քվեարկության հավասար հասանելիությունը՝ անկախ արտաքին ճգնաժամային գործոններից։",
+  },
+  "Историко-правовые ориентиры": {
+    en: "Historical and legal reference points",
+    hy: "Պատմաիրավական ուղենիշներ",
+  },
+  "Арбитражное решение Вудро Вильсона": {
+    en: "Woodrow Wilson's Arbitral Award",
+    hy: "Վուդրո Վիլսոնի իրավարար վճիռը",
+  },
+  "22 ноября 1920 года президент США Вудро Вильсон вынес арбитражное решение об определении границы между Арменией и Турцией в рамках полномочий, предусмотренных статьёй 89 Севрского договора. Для Всеармянского Сената это решение является одним из ключевых историко-правовых ориентиров и основой работы по изучению, сохранению и международному представлению исторических прав и интересов армянского народа.": {
+    en: "On November 22, 1920, U.S. President Woodrow Wilson issued an arbitral award defining the border between Armenia and Turkey under the authority provided by Article 89 of the Treaty of Sèvres. For the United Armenian Senate, this decision is one of the key historical and legal reference points and a basis for studying, preserving, and internationally presenting the historical rights and interests of the Armenian people.",
+    hy: "1920 թվականի նոյեմբերի 22-ին ԱՄՆ նախագահ Վուդրո Վիլսոնը Սևրի պայմանագրի 89-րդ հոդվածով նախատեսված լիազորությունների շրջանակում կայացրեց Հայաստանի և Թուրքիայի միջև սահմանի որոշման իրավարար վճիռը։ Համահայկական Սենատի համար այս որոշումը պատմաիրավական առանցքային ուղենիշներից է և հիմք է հայ ժողովրդի պատմական իրավունքների ու շահերի ուսումնասիրման, պահպանման և միջազգային ներկայացման աշխատանքի համար։",
+  },
+  "Комиссия мировоззрения": {
+    en: "Worldview Commission",
+    hy: "Աշխարհայացքի հանձնաժողով",
+  },
+  "Комиссия имени Маштоца": {
+    en: "Mashtots Commission",
+    hy: "Մաշտոցի անվան հանձնաժողով",
+  },
+  "Вопросы ценностей, мировоззрения и смысловой основы.": {
+    en: "Issues of values, worldview, and the conceptual foundation.",
+    hy: "Արժեքների, աշխարհայացքի և իմաստային հիմքի հարցեր։",
+  },
+  "Комиссия истории": {
+    en: "History Commission",
+    hy: "Պատմության հանձնաժողով",
+  },
+  "Комиссия имени Хоренаци": {
+    en: "Khorenatsi Commission",
+    hy: "Խորենացու անվան հանձնաժողով",
+  },
+  "История, историография и историческая преемственность.": {
+    en: "History, historiography, and historical continuity.",
+    hy: "Պատմություն, պատմագրություն և պատմական շարունակականություն։",
+  },
+  "Комиссия естественных наук": {
+    en: "Natural Sciences Commission",
+    hy: "Բնական գիտությունների հանձնաժողով",
+  },
+  "Комиссия имени Ширакаци": {
+    en: "Shirakatsi Commission",
+    hy: "Շիրակացու անվան հանձնաժողով",
+  },
+  "Научная и образовательная повестка.": {
+    en: "Scientific and educational agenda.",
+    hy: "Գիտական և կրթական օրակարգ։",
+  },
+  "Комиссия политической подготовки": {
+    en: "Political Training Commission",
+    hy: "Քաղաքական պատրաստության հանձնաժողով",
+  },
+  "Комиссия имени Нжде": {
+    en: "Nzhdeh Commission",
+    hy: "Նժդեհի անվան հանձնաժողով",
+  },
+  "Подготовка и представление общественно-политических деятелей.": {
+    en: "Training and presentation of public and political figures.",
+    hy: "Հասարակական-քաղաքական գործիչների պատրաստում և ներկայացում։",
+  },
+  "Научно-технологическая комиссия": {
+    en: "Scientific and Technological Commission",
+    hy: "Գիտատեխնոլոգիական հանձնաժողով",
+  },
+  "Технологическое направление": {
+    en: "Technology track",
+    hy: "Տեխնոլոգիական ուղղություն",
+  },
+  "Научные, технологические и инновационные инициативы.": {
+    en: "Scientific, technological, and innovation initiatives.",
+    hy: "Գիտական, տեխնոլոգիական և նորարարական նախաձեռնություններ։",
+  },
+  "Комиссия спорта и здоровья": {
+    en: "Sports and Health Commission",
+    hy: "Սպորտի և առողջության հանձնաժողով",
+  },
+  "Путь Айка": {
+    en: "Hayk's Path",
+    hy: "Հայկի ուղին",
+  },
+  "Физическое развитие, спорт и здоровье.": {
+    en: "Physical development, sports, and health.",
+    hy: "Ֆիզիկական զարգացում, սպորտ և առողջություն։",
+  },
+  "Правовая комиссия": {
+    en: "Legal Commission",
+    hy: "Իրավական հանձնաժողով",
+  },
+  "Комиссия имени Гоша": {
+    en: "Gosh Commission",
+    hy: "Գոշի անվան հանձնաժողով",
+  },
+  "Правосознание, законодательство и правовая работа.": {
+    en: "Legal awareness, legislation, and legal work.",
+    hy: "Իրավագիտակցություն, օրենսդրություն և իրավական աշխատանք։",
+  },
+  "Комиссия организации общин": {
+    en: "Community Organization Commission",
+    hy: "Համայնքների կազմակերպման հանձնաժողով",
+  },
+  "Общинная координация": {
+    en: "Community coordination",
+    hy: "Համայնքային համակարգում",
+  },
+  "Организационная система армянских общин.": {
+    en: "The organizational system of Armenian communities.",
+    hy: "Հայկական համայնքների կազմակերպական համակարգը։",
+  },
+  "Информационно-аналитический центр": {
+    en: "Information and Analytical Center",
+    hy: "Տեղեկատվական-վերլուծական կենտրոն",
+  },
+  "Аналитическое направление": {
+    en: "Analytical track",
+    hy: "Վերլուծական ուղղություն",
+  },
+  "Аналитика, мониторинг и информационная работа.": {
+    en: "Analytics, monitoring, and information work.",
+    hy: "Վերլուծություն, մշտադիտարկում և տեղեկատվական աշխատանք։",
+  },
+  "Комиссия информационной системы": {
+    en: "Information System Commission",
+    hy: "Տեղեկատվական համակարգի հանձնաժողով",
+  },
+  "Медиа и издательская система": {
+    en: "Media and publishing system",
+    hy: "Մեդիա և հրատարակչական համակարգ",
+  },
+  "Медиа, публикации и координация информационных каналов.": {
+    en: "Media, publications, and coordination of information channels.",
+    hy: "Մեդիա, հրապարակումներ և տեղեկատվական ալիքների համակարգում։",
+  },
+  "Концепция организации Всеармянского Сената": {
+    en: "Concept for organizing the United Armenian Senate",
+    hy: "Համահայկական Սենատի կազմակերպման հայեցակարգ",
+  },
+  "Основной документ": {
+    en: "Core document",
+    hy: "Հիմնական փաստաթուղթ",
+  },
+  "Концепция Сената: цель, структура, функции, распределение мандатов и порядок формирования.": {
+    en: "The Senate concept: purpose, structure, functions, mandate distribution, and formation procedure.",
+    hy: "Սենատի հայեցակարգը՝ նպատակը, կառուցվածքը, գործառույթները, մանդատների բաշխումը և ձևավորման կարգը։",
+  },
+  "Декларация. Руководство по работе Сената": {
+    en: "Declaration. Senate Operating Guide",
+    hy: "Հռչակագիր։ Սենատի աշխատանքի ուղեցույց",
+  },
+  "Рабочий документ": {
+    en: "Working document",
+    hy: "Աշխատանքային փաստաթուղթ",
+  },
+  "Декларация и руководство по работе Сената, опубликованные в исходных материалах.": {
+    en: "The declaration and Senate operating guide published in the source materials.",
+    hy: "Սկզբնաղբյուր նյութերում հրապարակված Սենատի հռչակագիրն ու աշխատանքային ուղեցույցը։",
+  },
+  "Подача заявки": {
+    en: "Application submission",
+    hy: "Հայտի ներկայացում",
+  },
+  "Присоединиться к United Armenian Senate": {
+    en: "Join the United Armenian Senate",
+    hy: "Միանալ United Armenian Senate-ին",
+  },
+  "Заполните форму, если хотите стать сенатором, кандидатом, представлять организацию, стать волонтёром или связаться с Сенатом.": {
+    en: "Fill out the form if you want to become a senator, become a candidate, represent an organization, volunteer, or contact the Senate.",
+    hy: "Լրացրեք ձևը, եթե ցանկանում եք դառնալ սենատոր, թեկնածու, ներկայացնել կազմակերպություն, դառնալ կամավոր կամ կապ հաստատել Սենատի հետ։",
+  },
+  "Отправить заявку": {
+    en: "Submit application",
+    hy: "Ուղարկել հայտ",
+  },
+  "Заявка отправлена. Представитель Сената свяжется с вами.": {
+    en: "The application has been sent. A Senate representative will contact you.",
+    hy: "Հայտն ուղարկված է։ Սենատի ներկայացուցիչը կկապվի ձեզ հետ։",
+  },
+  "Имя": {
+    en: "First name",
+    hy: "Անուն",
+  },
+  "Фамилия": {
+    en: "Last name",
+    hy: "Ազգանուն",
+  },
+  "Страна": {
+    en: "Country",
+    hy: "Երկիր",
+  },
+  "Город": {
+    en: "City",
+    hy: "Քաղաք",
+  },
+  "Телефон": {
+    en: "Phone",
+    hy: "Հեռախոս",
+  },
+  "Тип заявки": {
+    en: "Application type",
+    hy: "Հայտի տեսակ",
+  },
+  "Регион или институциональный блок": {
+    en: "Region or institutional block",
+    hy: "Տարածաշրջան կամ ինստիտուցիոնալ բլոկ",
+  },
+  "Организация, если есть": {
+    en: "Organization, if any",
+    hy: "Կազմակերպություն, եթե կա",
+  },
+  "Опыт / компетенции": {
+    en: "Experience / competencies",
+    hy: "Փորձ / կարողություններ",
+  },
+  "Сообщение": {
+    en: "Message",
+    hy: "Հաղորդագրություն",
+  },
+  "Хочу стать сенатором": {
+    en: "I want to become a senator",
+    hy: "Ցանկանում եմ դառնալ սենատոր",
+  },
+  "Хочу стать кандидатом": {
+    en: "I want to become a candidate",
+    hy: "Ցանկանում եմ դառնալ թեկնածու",
+  },
+  "Представляю организацию": {
+    en: "I represent an organization",
+    hy: "Ներկայացնում եմ կազմակերպություն",
+  },
+  "Хочу стать волонтёром": {
+    en: "I want to volunteer",
+    hy: "Ցանկանում եմ դառնալ կամավոր",
+  },
+  "Хочу связаться с Сенатом": {
+    en: "I want to contact the Senate",
+    hy: "Ցանկանում եմ կապվել Սենատի հետ",
+  },
+  "United Armenian Senate — светлая и понятная институциональная платформа для координации армянских общин, мандатов и участия в работе Сената.": {
+    en: "United Armenian Senate is a clear and accessible institutional platform for coordinating Armenian communities, mandates, and participation in Senate work.",
+    hy: "United Armenian Senate-ը պարզ և հասկանալի ինստիտուցիոնալ հարթակ է հայկական համայնքների, մանդատների և Սենատի աշխատանքին մասնակցության համակարգման համար։",
+  },
+  "Контакты": {
+    en: "Contacts",
+    hy: "Կոնտակտներ",
+  },
+  "Структура мандатов": {
+    en: "Mandate structure",
+    hy: "Մանդատների կառուցվածք",
+  },
+  "501 мандат и институциональная архитектура Сената": {
+    en: "501 mandates and the Senate's institutional architecture",
+    hy: "501 մանդատ և Սենատի ինստիտուցիոնալ ճարտարապետություն",
+  },
+  "На этой странице показаны региональные блоки, институциональные квоты, свободные места и структурные органы Всеармянского Сената.": {
+    en: "This page shows the regional blocks, institutional quotas, vacant seats, and structural bodies of the United Armenian Senate.",
+    hy: "Այս էջում ներկայացված են Համահայկական Սենատի տարածաշրջանային բլոկները, ինստիտուցիոնալ քվոտաները, ազատ տեղերը և կառուցվածքային մարմինները։",
+  },
+  "Избирательный процесс": {
+    en: "Electoral process",
+    hy: "Ընտրական գործընթաց",
+  },
+  "Центральная избирательная комиссия": {
+    en: "Central Election Commission",
+    hy: "Կենտրոնական ընտրական հանձնաժողով",
+  },
+  "Единая система ЦИК полностью управляет процессом формирования Сената: от проведения онлайн-выборов и распределения 501 мандата до правовой поддержки избранных сенаторов.": {
+    en: "The unified CEC system fully manages the Senate formation process: from online elections and distribution of 501 mandates to legal support for elected senators.",
+    hy: "ԿԸՀ միասնական համակարգը ամբողջությամբ կառավարում է Սենատի ձևավորման գործընթացը՝ առցանց ընտրություններից և 501 մանդատների բաշխումից մինչև ընտրված սենատորների իրավական աջակցությունը։",
+  },
+  "Как проходят выборы": {
+    en: "How elections are held",
+    hy: "Ինչպես են անցկացվում ընտրությունները",
+  },
+  "Процесс выстроен в три последовательных этапа — от безопасного онлайн-голосования до юридического сопровождения сенаторов.": {
+    en: "The process is built in three consecutive stages, from secure online voting to legal support for senators.",
+    hy: "Գործընթացը կառուցված է երեք հաջորդական փուլերով՝ անվտանգ առցանց քվեարկությունից մինչև սենատորների իրավական ուղեկցում։",
+  },
+  "Онлайн-выборы": {
+    en: "Online elections",
+    hy: "Առցանց ընտրություններ",
+  },
+  "ЦИК организует безопасное дистанционное голосование, обеспечивает кибербезопасность и доступ для избирателей из любой точки мира.": {
+    en: "The CEC organizes secure remote voting, ensures cybersecurity, and provides access for voters from anywhere in the world.",
+    hy: "ԿԸՀ-ն կազմակերպում է անվտանգ հեռավար քվեարկություն, ապահովում է կիբերանվտանգություն և հասանելիություն աշխարհի ցանկացած կետից ընտրողների համար։",
+  },
+  "Распределение мандатов": {
+    en: "Mandate distribution",
+    hy: "Մանդատների բաշխում",
+  },
+  "Проводит прозрачный подсчёт голосов, верифицирует результаты и закрепляет 501 мандат за региональными представителями.": {
+    en: "It conducts transparent vote counting, verifies results, and assigns 501 mandates to regional representatives.",
+    hy: "Այն իրականացնում է ձայների թափանցիկ հաշվարկ, ստուգում արդյունքները և 501 մանդատները ամրագրում տարածաշրջանային ներկայացուցիչներին։",
+  },
+  "Правовая поддержка": {
+    en: "Legal support",
+    hy: "Իրավական աջակցություն",
+  },
+  "Обеспечивает юридическое сопровождение, помогает сенаторам войти в курс дела и координирует их дальнейшую правовую деятельность.": {
+    en: "It provides legal support, helps senators get oriented, and coordinates their further legal activity.",
+    hy: "Այն ապահովում է իրավական ուղեկցում, օգնում սենատորներին ծանոթանալ գործին և համակարգում նրանց հետագա իրավական գործունեությունը։",
+  },
+  "Общая информация и легитимность": {
+    en: "General information and legitimacy",
+    hy: "Ընդհանուր տեղեկություններ և լեգիտիմություն",
+  },
+  "Ключевые параметры избирательного процесса Всеармянского сената.": {
+    en: "Key parameters of the United Armenian Senate electoral process.",
+    hy: "Համահայկական Սենատի ընտրական գործընթացի հիմնական պարամետրերը։",
+  },
+  "Формат выборов": {
+    en: "Election format",
+    hy: "Ընտրությունների ձևաչափ",
+  },
+  "Онлайн": {
+    en: "Online",
+    hy: "Առցանց",
+  },
+  "Голосование проводится дистанционно, в режиме онлайн.": {
+    en: "Voting is conducted remotely, online.",
+    hy: "Քվեարկությունն անցկացվում է հեռավար՝ առցանց ձևաչափով։",
+  },
+  "Избирателей со всего мира": {
+    en: "Voters worldwide",
+    hy: "Ընտրողներ ամբողջ աշխարհից",
+  },
+  "Ожидаемая явка призвана обеспечить легитимность выборов.": {
+    en: "The expected turnout is intended to ensure the legitimacy of the elections.",
+    hy: "Սպասվող մասնակցությունը նպատակ ունի ապահովելու ընտրությունների լեգիտիմությունը։",
+  },
+  "Сенатор": {
+    en: "Senator",
+    hy: "Սենատոր",
+  },
+  "Общее число мандатов не может быть менее 499 и более 501. Выборы завершаются, когда состав полностью укомплектован.": {
+    en: "The total number of mandates cannot be fewer than 499 or more than 501. The elections conclude when the composition is fully filled.",
+    hy: "Մանդատների ընդհանուր թիվը չի կարող լինել 499-ից պակաս և 501-ից ավելի։ Ընտրություններն ավարտվում են, երբ կազմը լիովին համալրված է։",
+  },
+  "Срок полномочий": {
+    en: "Term of office",
+    hy: "Լիազորությունների ժամկետ",
+  },
+  "5 лет": {
+    en: "5 years",
+    hy: "5 տարի",
+  },
+  "На такой срок избираются сенаторы (кроме пожизненных).": {
+    en: "Senators are elected for this term, except for lifetime senators.",
+    hy: "Այս ժամկետով են ընտրվում սենատորները՝ բացառությամբ ցմահ սենատորների։",
+  },
+  "Правовая база": {
+    en: "Legal basis",
+    hy: "Իրավական հիմք",
+  },
+  "Выборы основаны на справочнике Совета Европы «Применение международных избирательных стандартов» (2016).": {
+    en: "The elections are based on the Council of Europe handbook Applying International Electoral Standards (2016).",
+    hy: "Ընտրությունները հիմնված են Եվրոպայի խորհրդի «Միջազգային ընտրական չափանիշների կիրառում» ձեռնարկի վրա (2016)։",
+  },
+  "Структура комиссий": {
+    en: "Commission structure",
+    hy: "Հանձնաժողովների կառուցվածք",
+  },
+  "Систему координируют штаб-квартира и четыре территориальных центра. Контроль за процессом выборов берёт на себя ЦИК в США (Лос-Анджелес).": {
+    en: "The system is coordinated by the headquarters and four territorial centers. The CEC in the United States (Los Angeles) oversees the election process.",
+    hy: "Համակարգը համակարգում են շտաբ-կայանը և չորս տարածքային կենտրոնները։ Ընտրական գործընթացի վերահսկողությունը ստանձնում է ԱՄՆ-ի ԿԸՀ-ն (Լոս Անջելես)։",
+  },
+  "Штаб-квартира": {
+    en: "Headquarters",
+    hy: "Շտաբ-կայան",
+  },
+  "Берлин, Германия": {
+    en: "Berlin, Germany",
+    hy: "Բեռլին, Գերմանիա",
+  },
+  "Арам Мкртчян": {
+    en: "Aram Mkrtchyan",
+    hy: "Արամ Մկրտչյան",
+  },
+  "Ереван, Армения": {
+    en: "Yerevan, Armenia",
+    hy: "Երևան, Հայաստան",
+  },
+  "Ашот Саркисян": {
+    en: "Ashot Sargsyan",
+    hy: "Աշոտ Սարգսյան",
+  },
+  "Москва, Россия": {
+    en: "Moscow, Russia",
+    hy: "Մոսկվա, Ռուսաստան",
+  },
+  "Арсен Абраамян": {
+    en: "Arsen Abrahamyan",
+    hy: "Արսեն Աբրահամյան",
+  },
+  "Лос-Анджелес, США": {
+    en: "Los Angeles, USA",
+    hy: "Լոս Անջելես, ԱՄՆ",
+  },
+  "Ваге Месропян": {
+    en: "Vahe Mesropyan",
+    hy: "Վահե Մեսրոպյան",
+  },
+  "Вена, ЕС": {
+    en: "Vienna, EU",
+    hy: "Վիեննա, ԵՄ",
+  },
+  "Геворг Григорян": {
+    en: "Gevorg Grigoryan",
+    hy: "Գևորգ Գրիգորյան",
+  },
+  "Международно-правовая основа": {
+    en: "International legal basis",
+    hy: "Միջազգային իրավական հիմք",
+  },
+  "Деятельность Комиссии и процедура формирования Сената регламентированы международными нормами.": {
+    en: "The Commission's activity and the procedure for forming the Senate are regulated by international norms.",
+    hy: "Հանձնաժողովի գործունեությունը և Սենատի ձևավորման ընթացակարգը կարգավորվում են միջազգային նորմերով։",
+  },
+  "Методология и правила голосования опираются на справочник Совета Европы «Применение международных избирательных стандартов» (Council of Europe, Strasbourg, F-67075).": {
+    en: "The voting methodology and rules are based on the Council of Europe handbook Applying International Electoral Standards (Council of Europe, Strasbourg, F-67075).",
+    hy: "Քվեարկության մեթոդաբանությունն ու կանոնները հիմնված են Եվրոպայի խորհրդի «Միջազգային ընտրական չափանիշների կիրառում» ձեռնարկի վրա (Council of Europe, Strasbourg, F-67075)։",
+  },
+  "Комиссия руководствуется принципами международного гуманитарного права, обеспечивая защиту прав и равный доступ к голосованию для всех участников.": {
+    en: "The Commission is guided by the principles of international humanitarian law, ensuring protection of rights and equal access to voting for all participants.",
+    hy: "Հանձնաժողովն առաջնորդվում է միջազգային հումանիտար իրավունքի սկզբունքներով՝ ապահովելով բոլոր մասնակիցների իրավունքների պաշտպանությունն ու քվեարկության հավասար հասանելիությունը։",
+  },
+  "Выдвижение кандидатуры": {
+    en: "Candidate nomination",
+    hy: "Թեկնածության առաջադրում",
+  },
+  "Кандидатом может стать армянин, достигший 35 лет и обладающий определённым общественным авторитетом, независимо от места жительства. Приём заявок и регистрация кандидатов проходят онлайн.": {
+    en: "Any Armenian who has reached the age of 35 and has a certain public standing may become a candidate, regardless of place of residence. Applications and candidate registration are handled online.",
+    hy: "Թեկնածու կարող է դառնալ 35 տարին լրացած և որոշակի հասարակական հեղինակություն ունեցող հայը՝ անկախ բնակության վայրից։ Հայտերի ընդունումն ու թեկնածուների գրանցումն իրականացվում են առցանց։",
+  },
+  "Подать заявку": {
+    en: "Apply",
+    hy: "Դիմել",
+  },
+};
+
+const loc = (ru: string, en?: string, hy?: string): LocalizedText => ({
+  ru,
+  en: en ?? locTranslations[ru]?.en ?? ru,
+  hy: hy ?? locTranslations[ru]?.hy ?? ru,
+});
+
+const personTextTranslations: Record<string, Partial<LocalizedText>> = {
+  "Сенатор": { en: "Senator", hy: "Սենատոր" },
+  "Кандидат": { en: "Candidate", hy: "Թեկնածու" },
+  "Армения": { en: "Armenia", hy: "Հայաստան" },
+  "Арцах": { en: "Artsakh", hy: "Արցախ" },
+  "Россия / СНГ": { en: "Russia / CIS", hy: "Ռուսաստան / ԱՊՀ" },
+  "США / Канада": { en: "USA / Canada", hy: "ԱՄՆ / Կանադա" },
+  "Севрский договор": { en: "Treaty of Sèvres", hy: "Սևրի պայմանագիր" },
+  "Бразилия": { en: "Brazil", hy: "Բրազիլիա" },
+  "Ближний Восток": { en: "Middle East", hy: "Մերձավոր Արևելք" },
+  "Грузия": { en: "Georgia", hy: "Վրաստան" },
+  "Иран": { en: "Iran", hy: "Իրան" },
+  "Германия": { en: "Germany", hy: "Գերմանիա" },
+  "США": { en: "USA", hy: "ԱՄՆ" },
+  "Франция": { en: "France", hy: "Ֆրանսիա" },
+  "Сирия": { en: "Syria", hy: "Սիրիա" },
+  "Россия": { en: "Russia", hy: "Ռուսաստան" },
+  "Испания": { en: "Spain", hy: "Իսպանիա" },
+  "Димитровград": { en: "Dimitrovgrad", hy: "Դիմիտրովգրադ" },
+  "Кабарда": { en: "Kabarda", hy: "Կաբարդա" },
+  "Молдова": { en: "Moldova", hy: "Մոլդովա" },
+  "Чебоксары": { en: "Cheboksary", hy: "Չեբոկսարի" },
+  "Общественный деятель, представитель армянской диаспоры.": {
+    en: "Public figure and representative of the Armenian diaspora.",
+    hy: "Հասարակական գործիչ, հայկական սփյուռքի ներկայացուցիչ։",
+  },
+  "Руководитель территориального центра ЦИК в Ереване.": {
+    en: "Head of the CEC territorial center in Yerevan.",
+    hy: "ԿԸՀ տարածքային կենտրոնի ղեկավար Երևանում։",
+  },
+  "Руководитель территориального центра ЦИК в Москве.": {
+    en: "Head of the CEC territorial center in Moscow.",
+    hy: "ԿԸՀ տարածքային կենտրոնի ղեկավար Մոսկվայում։",
+  },
+  "Руководитель территориального центра ЦИК в Лос-Анджелесе.": {
+    en: "Head of the CEC territorial center in Los Angeles.",
+    hy: "ԿԸՀ տարածքային կենտրոնի ղեկավար Լոս Անջելեսում։",
+  },
+  "Руководитель территориального центра ЦИК в Вене.": {
+    en: "Head of the CEC territorial center in Vienna.",
+    hy: "ԿԸՀ տարածքային կենտրոնի ղեկավար Վիեննայում։",
+  },
+};
+
+export function localizePersonText(value: string, locale: Locale): string {
+  return locale === "ru"
+    ? value
+    : personTextTranslations[value]?.[locale] ?? value;
+}
+
+export function getPersonLocation(person: PersonCard, locale: Locale): string {
+  const country = localizePersonText(person.country, locale);
+  const city = person.city ? localizePersonText(person.city, locale) : "";
+  return city ? `${country}, ${city}` : country;
+}
 
 export const routeMeta: Record<Locale, Record<StaticRoute, RouteContent>> = {
   ru: {
@@ -117,9 +820,9 @@ export const routeMeta: Record<Locale, Record<StaticRoute, RouteContent>> = {
         "The distribution of 501 mandates across regional blocks, institutional quotas, and Senate bodies.",
     },
     cec: {
-      title: "Центральная избирательная комиссия (ЦИК)",
+      title: "Central Election Commission (CEC)",
       description:
-        "Как проходят онлайн-выборы Сената: этапы работы ЦИК, легитимность, структура комиссий и международно-правовая основа.",
+        "How Senate online elections are held: CEC workflow, legitimacy, commission structure, and the international legal basis.",
     },
     documents: {
       title: "Documents",
@@ -149,9 +852,9 @@ export const routeMeta: Record<Locale, Record<StaticRoute, RouteContent>> = {
         "501 մանդատների բաշխումը տարածաշրջանային բլոկների, ինստիտուցիոնալ քվոտաների և Սենատի մարմինների միջև։",
     },
     cec: {
-      title: "Центральная избирательная комиссия (ЦИК)",
+      title: "Կենտրոնական ընտրական հանձնաժողով (ԿԸՀ)",
       description:
-        "Как проходят онлайн-выборы Сената: этапы работы ЦИК, легитимность, структура комиссий и международно-правовая основа.",
+        "Ինչպես են անցկացվում Սենատի առցանց ընտրությունները՝ ԿԸՀ աշխատանքի փուլերը, լեգիտիմությունը, հանձնաժողովների կառուցվածքը և միջազգային իրավական հիմքը։",
     },
     documents: {
       title: "Փաստաթղթեր",
@@ -979,7 +1682,7 @@ export const cecPageContent = {
   ),
   facts: [
     {
-      value: "Онлайн",
+      value: loc("Онлайн"),
       label: loc("Формат выборов"),
       description: loc("Голосование проводится дистанционно, в режиме онлайн."),
     },
@@ -998,7 +1701,7 @@ export const cecPageContent = {
       ),
     },
     {
-      value: "5 лет",
+      value: loc("5 лет"),
       label: loc("Срок полномочий"),
       description: loc(
         "На такой срок избираются сенаторы (кроме пожизненных).",

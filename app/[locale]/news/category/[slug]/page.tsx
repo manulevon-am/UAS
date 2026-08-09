@@ -32,7 +32,13 @@ export async function generateMetadata({
   }
 
   const category = await findCategoryBySlug(slug);
-  const title = category ? pick(category.title, locale) : "Категория";
+  const title = category
+    ? pick(category.title, locale)
+    : locale === "ru"
+      ? "Категория"
+      : locale === "en"
+        ? "Category"
+        : "Կատեգորիա";
   const description = routeMeta[locale].news.description;
   const canonical = categoryUrl(locale, slug);
   // SITE_URL already carries the deployment base path, and the file sits in
