@@ -171,6 +171,29 @@ export default async function HomePage({
         </AnimatedSection>
 
         <AnimatedSection>
+          <SectionHeading title={homePageContent.historicalGuidelinesTitle[locale]} />
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-[0.9fr_1fr]">
+            <div className="relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-[22px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] shadow-[0_16px_40px_rgba(15,23,42,0.07)]">
+              <Image
+                src={withBasePath("/ADVV.png")}
+                alt={homePageContent.historicalGuidelinesKicker[locale]}
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-contain p-3"
+              />
+            </div>
+            <div className="max-w-3xl">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                {homePageContent.historicalGuidelinesKicker[locale]}
+              </div>
+              <p className="mt-4 text-base leading-8 text-[var(--color-graphite-soft)] sm:text-lg">
+                {homePageContent.historicalGuidelinesText[locale]}
+              </p>
+            </div>
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection>
           <SectionHeading
             title={homePageContent.commissionsTitle[locale]}
             align="center"

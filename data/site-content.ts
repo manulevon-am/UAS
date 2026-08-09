@@ -360,6 +360,11 @@ export const homePageContent = {
       ),
     },
   ],
+  historicalGuidelinesTitle: loc("Историко-правовые ориентиры"),
+  historicalGuidelinesKicker: loc("Арбитражное решение Вудро Вильсона"),
+  historicalGuidelinesText: loc(
+    "22 ноября 1920 года президент США Вудро Вильсон вынес арбитражное решение об определении границы между Арменией и Турцией в рамках полномочий, предусмотренных статьёй 89 Севрского договора. Для Всеармянского Сената это решение является одним из ключевых историко-правовых ориентиров и основой работы по изучению, сохранению и международному представлению исторических прав и интересов армянского народа.",
+  ),
 };
 
 export const mandateRegions: MandateBlock[] = [
@@ -1091,4 +1096,3 @@ export function findPersonById(id: string) {
 }
 
 export const allPeople: PersonCard[] = [...regionSenators, ...regionCandidates];
-
