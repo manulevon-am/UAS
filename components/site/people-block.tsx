@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   getPersonLocation,
+  localizePersonName,
   localizePersonText,
   type PersonCard,
 } from "@/data/site-content";
@@ -18,7 +19,8 @@ function PersonCardView({
   person: PersonCard;
   locale: Locale;
 }) {
-  const initials = person.name
+  const name = localizePersonName(person.name, locale);
+  const initials = name
     .split(" ")
     .map((item) => item[0])
     .join("")
@@ -30,7 +32,7 @@ function PersonCardView({
         {person.photo ? (
           <Image
             src={person.photo}
-            alt={person.name}
+            alt={name}
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
             className="object-cover"
@@ -44,7 +46,7 @@ function PersonCardView({
       </div>
       <div className="p-5">
         <h3 className="text-lg font-semibold text-[var(--color-graphite)]">
-          {person.name}
+          {name}
         </h3>
         <div className="mt-2 text-sm font-medium text-[var(--color-gold)]">
           {localizePersonText(person.role, locale)}

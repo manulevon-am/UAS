@@ -9,6 +9,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
 import {
   homePageContent,
+  localizePersonName,
   localizePersonText,
   structurePageContent,
 } from "@/data/site-content";
@@ -65,21 +66,22 @@ export default async function StructurePage({
           />
           <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {homePageContent.lifetimeSenators.map((senator) => {
-              const initials = senator.name
+              const name = localizePersonName(senator.name, locale);
+              const initials = name
                 .split(" ")
                 .map((part) => part[0])
                 .slice(0, 2)
                 .join("");
               return (
                 <div
-                  key={senator.name}
+                  key={name}
                   className="flex flex-col items-center rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-center shadow-[0_10px_24px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(142,106,42,0.12)]"
                 >
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--color-gold),var(--color-gold-soft))] text-lg font-semibold text-white shadow-[0_8px_18px_rgba(142,106,42,0.25)]">
                     {initials}
                   </div>
                   <div className="mt-3 text-sm font-semibold leading-5 text-[var(--color-graphite)]">
-                    {senator.name}
+                    {name}
                   </div>
                   <div className="mt-2 flex items-center gap-1.5 rounded-full bg-[var(--color-surface-muted)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-graphite-soft)]">
                     <Image

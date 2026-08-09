@@ -17,6 +17,7 @@ import {
   findPersonById,
   findRegionById,
   getPersonLocation,
+  localizePersonName,
   localizePersonText,
 } from "@/data/site-content";
 import { isLocale } from "@/lib/i18n";
@@ -36,9 +37,18 @@ export async function generateMetadata({
 }) {
   const { locale, id } = await params;
   const person = findPersonById(id);
+  const validLocale = isLocale(locale) ? locale : "ru";
   const fallbackTitle =
-    locale === "en" ? "Senator" : locale === "hy" ? "Սենատոր" : "Сенатор";
-  return { title: person?.name ?? fallbackTitle };
+    validLocale === "en"
+      ? "Senator"
+      : validLocale === "hy"
+        ? "Սենատոր"
+        : "Сенатор";
+  return {
+    title: person
+      ? localizePersonName(person.name, validLocale)
+      : fallbackTitle,
+  };
 }
 
 export default async function SenatorPage({
@@ -57,7 +67,8 @@ export default async function SenatorPage({
   }
 
   const region = person.regionId ? findRegionById(person.regionId) : undefined;
-  const initials = person.name
+  const name = localizePersonName(person.name, locale);
+  const initials = name
     .split(" ")
     .map((part) => part[0])
     .join("")
@@ -94,7 +105,11 @@ export default async function SenatorPage({
           ? "Biography"
           : "Կենսագրություն",
     contacts:
-      locale === "ru" ? "Контакты" : locale === "en" ? "Contacts" : "Կոնտակտներ",
+      locale === "ru"
+        ? "Контакты"
+        : locale === "en"
+          ? "Contacts"
+          : "Կոնտակտներ",
     placeholder:
       locale === "ru"
         ? "Здесь будет краткая биография сенатора: несколько предложений о профессиональном пути, общественной деятельности и роли в Сенате. Текст появится после заполнения анкеты."
@@ -123,7 +138,7 @@ export default async function SenatorPage({
               {person.photo ? (
                 <Image
                   src={person.photo}
-                  alt={person.name}
+                  alt={name}
                   fill
                   sizes="180px"
                   className="object-cover"
@@ -139,7 +154,7 @@ export default async function SenatorPage({
             <div>
               <Badge>{localizePersonText(person.role, locale)}</Badge>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--color-graphite)] sm:text-4xl">
-                {person.name}
+                {name}
               </h1>
               {person.bio ? (
                 <p className="mt-3 text-base font-medium text-[var(--color-graphite)]">
