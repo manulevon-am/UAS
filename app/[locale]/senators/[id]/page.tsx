@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowLeft, Globe, Mail, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { AnimatedSection } from "@/components/site/animated-section";
@@ -75,7 +75,9 @@ export default async function SenatorPage({
     .slice(0, 2);
   const location = getPersonLocation(person, locale);
 
-  const phone = person.phone ?? "+374 00 000 000";
+  // Телефон на странице не показывается — сняли по просьбе: номера сенаторов
+  // не должны висеть в открытом доступе. Поле `phone` в данных остаётся, оно
+  // нужно для внутренних контактов; чтобы вернуть вывод, см. блок «Контакты».
   const email = person.email ?? "info@uas.am";
 
   const socials = [
@@ -197,13 +199,6 @@ export default async function SenatorPage({
             >
               <Mail className="h-4 w-4 text-[var(--color-gold)]" />
               {email}
-            </a>
-            <a
-              href={`tel:${phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-graphite)] transition hover:border-[var(--color-gold-soft)] hover:shadow-[0_10px_24px_rgba(142,106,42,0.12)]"
-            >
-              <Phone className="h-4 w-4 text-[var(--color-gold)]" />
-              {phone}
             </a>
           </div>
           <div className="mt-4 flex flex-wrap gap-2.5">
